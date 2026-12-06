@@ -212,8 +212,9 @@ final class MatrixRenderer {
         encoder.endEncoding()
 
         commandBuffer.present(drawable)
+        // Metal calls this on a background thread, so it must not be main actor isolated
         let semaphore = inFlight
-        commandBuffer.addCompletedHandler { _ in
+        commandBuffer.addCompletedHandler { @Sendable _ in
             semaphore.signal()
         }
         commandBuffer.commit()
