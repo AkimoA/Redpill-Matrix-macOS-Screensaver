@@ -37,14 +37,26 @@ final class MatrixMetalView: NSView {
 
     init(frame: NSRect, device: MTLDevice) {
         super.init(frame: frame)
+        // Layer-backed: AppKit makes our CAMetalLayer the backing layer and keeps its geometry in sync
+        wantsLayer = true
         metal.device = device
         metal.pixelFormat = .bgra8Unorm
         metal.framebufferOnly = true
         metal.isOpaque = true
         metal.backgroundColor = NSColor.black.cgColor
-        layer = metal
-        wantsLayer = true
         updateDrawableSize()
+    }
+
+    override func makeBackingLayer() -> CALayer {
+        return metal
+    }
+
+    // We draw into the layer from the renderer, never through draw(_:)
+    override var wantsUpdateLayer: Bool {
+        return true
+    }
+
+    override func updateLayer() {
     }
 
     required init?(coder: NSCoder) {

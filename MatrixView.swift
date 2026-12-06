@@ -160,6 +160,8 @@ public class MatrixView: ScreenSaverView {
         }
         renderer = newRenderer
         
+        NSLog("%@", "[MATRIX] Metal device: \(device.name)")
+        
         // Create the Metal view
         let newMetalView = MatrixMetalView(frame: NSRect(origin: .zero, size: frame.size), device: device)
         metalView = newMetalView

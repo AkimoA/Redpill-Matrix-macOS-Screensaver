@@ -51,6 +51,7 @@ final class MatrixRenderer {
     private let inFlight = DispatchSemaphore(value: MatrixRenderer.bufferCount)
 
     private var projection = matrix_identity_float4x4
+    private var framesLogged = 0
 
     init?(device: MTLDevice, bundle: Bundle) {
         guard let queue = device.makeCommandQueue() else {
@@ -135,6 +136,7 @@ final class MatrixRenderer {
             return
         }
         guard let drawable = layer.nextDrawable() else {
+            logError("render", note: "nextDrawable returned nil (layer size \(size.width)x\(size.height))")
             return
         }
 
@@ -169,6 +171,11 @@ final class MatrixRenderer {
                     cursor += quads * 4 * MatrixStrip.floatsPerVertex
                 }
             }
+        }
+
+        if framesLogged < 3 {
+            framesLogged += 1
+            NSLog("%@", "[MATRIX] frame \(framesLogged): drawable \(Int(size.width))x\(Int(size.height)), strips \(strips.count), quads \(quadCount), texture \(glyphs != nil)")
         }
 
         guard let commandBuffer = commandQueue.makeCommandBuffer() else {
