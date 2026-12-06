@@ -23,7 +23,22 @@ import Foundation
 
 // This file contains the error logging helper used throughout the screensaver.
 
+// Append a line to redpill-debug.log in the saver process' temporary directory.
+// The unified log hides or drops messages from screensaver processes, this file does not.
+func debugTrace(_ message: String) {
+    let path = NSTemporaryDirectory() + "redpill-debug.log"
+    let line = "\(Date()) \(message)\n"
+    if let handle = FileHandle(forWritingAtPath: path) {
+        _ = try? handle.seekToEnd()
+        try? handle.write(contentsOf: Data(line.utf8))
+        try? handle.close()
+    } else {
+        try? line.write(toFile: path, atomically: false, encoding: .utf8)
+    }
+}
+
 func logError(_ function: String, note: String) {
+    debugTrace("ERROR in \(function): \(note)")
     // The main change between this function and the Apple version is that
     // this one counts the number of errors, and silently ignores errors
     // after the first three.

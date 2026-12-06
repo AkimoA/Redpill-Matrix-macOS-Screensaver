@@ -175,6 +175,7 @@ final class MatrixRenderer {
 
         if framesLogged < 3 {
             framesLogged += 1
+            debugTrace("frame \(framesLogged): drawable \(Int(size.width))x\(Int(size.height)), strips \(strips.count), quads \(quadCount), texture \(glyphs != nil)")
             NSLog("%@", "[MATRIX] frame \(framesLogged): drawable \(Int(size.width))x\(Int(size.height)), strips \(strips.count), quads \(quadCount), texture \(glyphs != nil)")
         }
 
