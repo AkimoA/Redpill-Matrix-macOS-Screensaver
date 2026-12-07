@@ -30,7 +30,7 @@ jobs:
           name: RedPill-saver
           path: Redpill-2027.saver.zip
       - name: Release
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/v'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
