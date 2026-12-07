@@ -182,13 +182,27 @@ public class MatrixPrefsWindow: NSWindowController {
     
     // The About button takes them to a web site
     @IBAction func about(_ sender: Any) {
-        if let url = URL(string: "https://github.com/AkimoA/RedPill-2025") {
+        if let url = URL(string: "https://github.com/AkimoA/Redpill-2027") {
             NSWorkspace.shared.open(url)
         }
     }
     
+    // End the sheet, even if the system didn't tell us who the parent window is
+    private func closeSheet() {
+        guard let window = window else {
+            return
+        }
+        debugTrace("closeSheet, has sheetParent: \(window.sheetParent != nil)")
+        if let parent = window.sheetParent {
+            parent.endSheet(window)
+        } else {
+            NSApp.endSheet(window)
+            window.orderOut(nil)
+        }
+    }
+    
     @IBAction func cancel(_ sender: Any) {
-        window?.sheetParent?.endSheet(window!)
+        closeSheet()
     }
     
     @IBAction func spoonclick(_ sender: Any) {
@@ -200,7 +214,7 @@ public class MatrixPrefsWindow: NSWindowController {
     @IBAction func ok(_ sender: Any) {
         guard let identifier = Bundle(for: type(of: self)).bundleIdentifier else {
             logError("ok", note: "Trying to save preferences but identifier is nil.")
-            window?.sheetParent?.endSheet(window!)
+            closeSheet()
             return
         }
         
@@ -224,6 +238,6 @@ public class MatrixPrefsWindow: NSWindowController {
         // Tell the main screensaver loop to reload the preferences from us
         NotificationCenter.default.post(name: Notification.Name(prefsNotification), object: nil)
         
-        window?.sheetParent?.endSheet(window!)
+        closeSheet()
     }
 }
