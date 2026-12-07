@@ -2,6 +2,7 @@ name: build
 on:
   push:
     branches: ['**']
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
@@ -29,7 +30,7 @@ jobs:
           name: RedPill-saver
           path: Redpill-2027.saver.zip
       - name: Release
-        if: github.ref == 'refs/heads/main'
+        if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
