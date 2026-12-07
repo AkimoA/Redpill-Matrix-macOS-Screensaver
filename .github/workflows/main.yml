@@ -1,5 +1,13 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -13,10 +21,18 @@ jobs:
             DEVELOPMENT_TEAM="" build
       - name: Ad-hoc sign and zip
         run: |
-          codesign --force --deep --sign - build/Build/Products/Release/RedPill.saver
-          codesign --verify --deep --strict build/Build/Products/Release/RedPill.saver
-          ditto -c -k --keepParent build/Build/Products/Release/RedPill.saver RedPill.saver.zip
+          S=build/Build/Products/Release/RedPill.saver
+          codesign --force --deep --sign - "$S"
+          codesign --verify --deep --strict "$S"
+          ditto -c -k --keepParent "$S" Redpill-2027.saver.zip
       - uses: actions/upload-artifact@v7
         with:
           name: RedPill-saver
-          path: RedPill.saver.zip
+          path: Redpill-2027.saver.zip
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Redpill-2027.saver.zip \
+            --title "Redpill 2027 $GITHUB_REF_NAME" --generate-notes
