@@ -31,8 +31,6 @@ Redpill 2027 V1 continues [AkimoA/redpill-2026-metal](https://github.com/AkimoA/
 
 - Bundle name and display name: **Redpill 2027 V1** (`CFBundleName`, `CFBundleDisplayName`).
 - Version: `2027 V1` (`MARKETING_VERSION`, `CURRENT_PROJECT_VERSION`), shown in the preferences sheet.
-- The build product is still `RedPill.saver`.
-- The About button opens https://github.com/AkimoA/Redpill-2027.
 
 ## Requirements
 
