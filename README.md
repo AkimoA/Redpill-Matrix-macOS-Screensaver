@@ -1,4 +1,4 @@
-# Redpill 2027 V1
+# Redpill 2027
 
 A 3D "Matrix" digital rain screensaver for macOS, rendered with Metal.
 
