@@ -2,7 +2,7 @@
 
 A 3D "Matrix" digital rain screensaver for macOS, rendered with Metal.
 
-[![RedPill-2026-Metal Demo Video](https://img.youtube.com/vi/dM-aSSvJqhg/maxresdefault.jpg)](https://www.youtube.com/watch?v=dM-aSSvJqhg)
+[![RedPill-2027 Demo Video](https://github.com/AkimoA/Redpill-Matrix-macOS-Screensaver/blob/main/redpill.png)](https://www.youtube.com/watch?v=dM-aSSvJqhg)
 
 ![Matrix Digital Rain](https://img.shields.io/badge/Matrix-Digital%20Rain-green?style=for-the-badge)
 ![macOS](https://img.shields.io/badge/macOS-13.5%2B-blue?style=for-the-badge)
@@ -12,7 +12,7 @@ Redpill 2027 V1 continues [AkimoA/redpill-2026-metal](https://github.com/AkimoA/
 
 ## What is new since the 2026 Metal release
 
-### Color
+### Color 🌈
 
 - The code color is now changeable. The old **Fog** slider is the **Color** slider (0 to 360 degrees of hue). The default is 120, the classic green, and looks the same as before.
 - The old **Enable spoon** checkbox is now **Enable fog** (default on). The fog is linear, so its old slider only ever switched it on or off.
