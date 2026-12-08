@@ -8,7 +8,7 @@ A 3D "Matrix" digital rain screensaver for macOS, rendered with Metal.
 ![macOS](https://img.shields.io/badge/macOS-13.5%2B-blue?style=for-the-badge)
 ![Architecture](https://img.shields.io/badge/Architecture-arm64%20%7C%20x86__64-orange?style=for-the-badge)
 
-Redpill 2027 V1 continues [AkimoA/redpill-2026-metal](https://github.com/AkimoA/redpill-2026-metal), the Metal port of [AkimoA/RedPill-2025](https://github.com/AkimoA/RedPill-2025), which is a fork of [Jason Short's RedPill2](https://github.com/jasonshortphd/RedPill2). This release adds a color control, fixes crashes and settings problems seen on macOS 27, and builds and releases itself on GitHub.
+Redpill 2027 continues [AkimoA/redpill-2026-metal](https://github.com/AkimoA/redpill-2026-metal), the Metal port of [AkimoA/RedPill-2025](https://github.com/AkimoA/RedPill-2025), which is a fork of [Jason Short's RedPill2](https://github.com/jasonshortphd/RedPill2). This release adds a color control, fixes crashes and settings problems seen on macOS 27, and builds and releases itself on GitHub.
 
 ## What is new since the 2026 Metal release
 
